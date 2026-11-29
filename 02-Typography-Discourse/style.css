@@ -14,7 +14,7 @@
 	--font-serif: Manrope, serif;
 
 	/* FONT SIZE */
-	--text-nav: 0.8rem;
+	--text-nav: 0.6rem;
 	--text-small: 1rem;
 	--text-med: 1.2rem;
 	--text-large: 1.8rem;
@@ -55,6 +55,7 @@ body.background {
 	/* LINK */
 	& a {
 		color: inherit;
+		text-decoration: underline;
 
 		&:hover {
 			background-color: var(--black);
@@ -74,10 +75,10 @@ body.background {
 
 		margin-inline: calc(var(--space-m)*-1);
 		margin-block-end: var(--space-m);
-		padding-block: var(--space-xs);
+		padding-block: var(--space-s);
 		padding-inline: var(--space-m);
-		background-color: var(--charcoal);
-		color: var(--paper);
+		background-color: var(--window);
+		color: var(--charcoal);
 
 		border-start-start-radius: calc(1rem - var(--line));
 		border-start-end-radius: calc(1rem - var(--line));
@@ -90,27 +91,63 @@ body.background {
 
 		& ol {
 			display: flex;
-			flex-wrap: wrap;
-			gap: var(--space-m);
+			align-items: center;
+			gap: var(--space-s);
 
 			margin: 0;
 			padding: 0;
 			list-style: none;
 
-			& a {
-				color: var(--gray-light);
+			/* Home */
+			& li:first-child {
+				margin-inline-end: var(--space-s);
+			}
+
+			& li:not(:first-child) a {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+
+				inline-size: 1.5rem;
+				block-size: 1.5rem;
+				border-radius: 50%;
+				color: var(--charcoal);
+
+				font-size: var(--text-nav);
+				font-weight: var(--weight-bold);
+				line-height: 1;
+
+				&:hover {
+					filter: brightness(0.92);
+					text-decoration: none;
+				}
+			}
+
+			& li:nth-child(2) a {
+				background-color: #ff5f57;
+			}
+
+			& li:nth-child(3) a {
+				background-color: #ffbd2e;
+			}
+
+			& li:nth-child(4) a {
+				background-color: #28c840;
 			}
 
 			& a.current {
-				color: var(--paper);
+				outline: var(--line) solid var(--charcoal);
+				outline-offset: 0.15rem;
 			}
 		}
 
 		& a {
+			color: var(--charcoal);
 			text-decoration: none;
 
 			&:hover {
 				background-color: transparent;
+				color: inherit;
 				text-decoration: underline;
 			}
 		}

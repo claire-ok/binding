@@ -122,13 +122,26 @@ body.background {
 			inset-block-start: var(--space-s);
 			inset-inline-start: var(--space-s);
 
-			inline-size: calc(var(--space-xs) * 2);
-			block-size: calc(var(--space-xs) * 2);
-			border-radius: var(--space-s);
-			background-color: #ff5f57;
-			box-shadow:
-				calc(var(--space-xs) * 3) 0 #ffbd2e,
-				calc(var(--space-xs) * 6) 0 #28c840;
+			display: flex;
+			gap: var(--space-xs);
+
+			& span {
+				inline-size: calc(var(--space-xs)*2);
+				block-size: calc(var(--space-xs)*2);
+				border-radius: 50%;
+			}
+
+			& span:nth-child(1) {
+				background-color: #ff5f57;
+			}
+
+			& span:nth-child(2) {
+				background-color: #ffbd2e;
+			}
+
+			& span:nth-child(3) {
+				background-color: #28c840;
+			}
 		}
 
 		/* DEFAULT IMAGE */
