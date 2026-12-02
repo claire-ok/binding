@@ -141,9 +141,18 @@ body.background {
 			}
 		}
 
+		& .arrow {
+			display: inline-block;
+			inline-size: 0.8rem;
+			block-size: 0.8rem;
+			margin-inline-start: var(--space-xs);
+			vertical-align: middle;
+		}
+
 		& a {
 			color: var(--charcoal);
 			text-decoration: none;
+			font-size: calc(var(--text-nav)*1.2);
 
 			&:hover {
 				background-color: transparent;

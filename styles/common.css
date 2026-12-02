@@ -1,7 +1,7 @@
 :root{
 	/* FONT */
-	--font-serif: Libre Baskerville, serif;
-	--font-sans: Manrope, sans-serif;
+	--font-serif: "Libre Baskerville", serif;
+	--font-sans: "Manrope", sans-serif;
 
 	/* COLOR */
 	--paper: #efeeeb;

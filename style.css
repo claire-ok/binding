@@ -1,7 +1,7 @@
 :root {
 	/* FONT */
-	--font-sans: "Libre Baskerville", san-serif;
-	--font-serif: "Manrope", serif;
+	--font-serif: "Libre Baskerville", serif;
+	--font-sans: "Manrope", sans-serif;
 
 	/* COLOR */
 	--paper: #efeeeb;
@@ -53,7 +53,7 @@ body.background {
 	min-block-size: 100dvh;
 
 	color: var(--black);
-	font-family: var(--font-serif);
+	font-family: var(--font-sans);
 	font-size: var(--text-small);
 	font-weight: var(--weight-regular);
 
@@ -92,7 +92,7 @@ body.background {
 			margin-block-end: var(--space-l);
 
 			font-size: var(--text-title);
-			font-family: var(--font-serif);
+			font-family: var(--font-sans);
 			font-weight: calc(var(--weight-bold)*2);
 			line-height: 1.15;
 		}
