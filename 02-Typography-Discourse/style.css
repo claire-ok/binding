@@ -67,6 +67,7 @@ body.background {
 	& nav {
 		position: sticky;
 		inset-block-start: 0;
+		order: -1;
 
 		display: flex;
 		justify-content: space-between;
@@ -137,7 +138,7 @@ body.background {
 
 			& a.current {
 				outline: var(--line) solid var(--charcoal);
-				outline-offset: 0.15rem;
+				outline-offset: var(--line);
 			}
 		}
 
@@ -251,6 +252,48 @@ body.background {
 					}
 				}
 
+				@media (width <= 768px) {
+					/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-shrink */
+					flex-shrink: 0;
+					min-block-size: 0;
+
+					padding-block-start: var(--space-m);
+					padding-block-end: var(--space-l);
+					padding-inline: 0;
+
+					& h2 {
+						padding-inline-start: var(--space-m);
+						border-inline-start: calc(var(--line) * 8) solid var(--point);
+
+						font-size: calc(var(--text-title) * 0.75);
+						line-height: 1.15;
+
+						& mark {
+							padding-inline: 0;
+							border-block-end: calc(var(--line) * 4) solid var(--point);
+							background-color: transparent;
+							color: inherit;
+						}
+					}
+
+					& .author {
+						margin-block-start: var(--space-s);
+						padding-block-start: 0;
+						max-inline-size: none;
+
+						& summary {
+							color: var(--gray);
+							font-size: var(--text-nav);
+							font-weight: var(--weight-bold);
+							text-transform: uppercase;
+
+							&::before {
+								content: "— ";
+							}
+						}
+					}
+				}
+
 				@media (width > 768px) {
 					flex: 2;
 					min-inline-size: 0;
@@ -329,7 +372,7 @@ body.background {
 						font-family: var(--font-serif);
 						font-size: var(--text-nav);
 						font-weight: var(--weight-bold);
-						line-height: 1.2;
+						line-height: 1.4;
 						text-transform: uppercase;
 
 						&::before {
@@ -406,6 +449,10 @@ body.background {
 					}
 				}
 
+				@media (width <= 768px) {
+					display: contents;
+				}
+
 				@media (width > 768px) {
 					flex: 3;
 					min-inline-size: 0;
@@ -418,6 +465,22 @@ body.background {
 				}
 			}
 
+			@media (width <= 768px) {
+				flex: 1;
+				min-inline-size: 0;
+				min-block-size: 0;
+
+				display: flex;
+				flex-direction: column;
+				overflow-y: auto;
+
+				padding-inline: var(--space-m);
+				padding-block-end: var(--space-m);
+				border-radius: 1rem;
+				background-color: var(--window);
+				box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
+			}
+
 			@media (width > 768px) {
 				flex: 1;
 				min-inline-size: 0;
@@ -428,6 +491,14 @@ body.background {
 			}
 		}
 
+		@media (width <= 768px) {
+			flex: 1;
+			min-block-size: 0;
+
+			display: flex;
+			padding-block-start: var(--space-s);
+		}
+
 		@media (width > 768px) {
 			flex: 1;
 			min-block-size: 0;
@@ -436,6 +507,14 @@ body.background {
 			padding-block-start: var(--space-l);
 			padding-inline: var(--space-l);
 		}
+	}
+
+	@media (width <= 768px) {
+		display: flex;
+		flex-direction: column;
+
+		block-size: 100dvh;
+		overflow: hidden;
 	}
 
 	@media (width > 768px) {

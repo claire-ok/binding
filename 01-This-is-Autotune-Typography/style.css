@@ -67,6 +67,7 @@ body.background {
 	& nav {
 		position: sticky;
 		inset-block-start: 0;
+		order: -1;
 
 		display: flex;
 		justify-content: space-between;
@@ -137,7 +138,7 @@ body.background {
 
 			& a.current {
 				outline: var(--line) solid var(--charcoal);
-				outline-offset: 0.15rem;
+				outline-offset: var(--line);
 			}
 		}
 
@@ -193,7 +194,7 @@ body.background {
 					}
 
 					& .title-light {
-						font-size: var(--text-subtitle);
+						font-size: var(--text-large);
 						font-weight: var(--weight-light);
 					}
 
@@ -241,6 +242,46 @@ body.background {
 						& p {
 							position: absolute;
 							inset-inline: 0;
+						}
+					}
+				}
+
+				@media (width <= 768px) {
+					/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-shrink */
+					flex-shrink: 0;
+					min-block-size: 0;
+
+					margin-block-start: var(--space-m);
+					padding-block: var(--space-m);
+					padding-inline: 0;
+					border-block-start: calc(var(--line) * 4) solid var(--point);
+					text-align: center;
+
+					& h2 {
+						font-weight: var(--weight-regular);
+
+						& .title-light {
+							font-size: var(--text-nav);
+							font-style: italic;
+						}
+
+						& mark {
+							background-color: var(--point);
+						}
+					}
+
+					& .author {
+						margin-block-start: var(--space-s);
+						padding-block-start: var(--space-s);
+						max-inline-size: none;
+						border-block-start: var(--line) solid var(--black);
+
+						& summary {
+							justify-content: center;
+						}
+
+						& p {
+							text-align: center;
 						}
 					}
 				}
@@ -365,6 +406,10 @@ body.background {
 					}
 				}
 
+				@media (width <= 768px) {
+					display: contents;
+				}
+
 				@media (width > 768px) {
 					flex: 3;
 					min-inline-size: 0;
@@ -377,6 +422,22 @@ body.background {
 				}
 			}
 
+			@media (width <= 768px) {
+				flex: 1;
+				min-inline-size: 0;
+				min-block-size: 0;
+
+				display: flex;
+				flex-direction: column;
+				overflow-y: auto;
+
+				padding-inline: var(--space-m);
+				padding-block-end: var(--space-m);
+				border-radius: 1rem;
+				background-color: var(--window);
+				box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
+			}
+
 			@media (width > 768px) {
 				flex: 1;
 				min-inline-size: 0;
@@ -387,6 +448,14 @@ body.background {
 			}
 		}
 
+		@media (width <= 768px) {
+			flex: 1;
+			min-block-size: 0;
+
+			display: flex;
+			padding-block-start: var(--space-s);
+		}
+
 		@media (width > 768px) {
 			flex: 1;
 			min-block-size: 0;
@@ -395,6 +464,14 @@ body.background {
 			padding-block-start: var(--space-l);
 			padding-inline: var(--space-l);
 		}
+	}
+
+	@media (width <= 768px) {
+		display: flex;
+		flex-direction: column;
+
+		block-size: 100dvh;
+		overflow: hidden;
 	}
 
 	@media (width > 768px) {

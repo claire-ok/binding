@@ -56,4 +56,9 @@ footer {
 	@media (width > 768px) {
 		padding-inline: var(--space-l);
 	}
+
+	@media (width <= 768px) {
+		margin-block: 0;
+		padding-block: var(--space-xs);
+	}
 }
