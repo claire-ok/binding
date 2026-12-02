@@ -370,27 +370,6 @@ body.background {
 		}
 	}
 
-	/* FOOTER */
-	& footer {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: var(--space-s);
-
-		padding-block: var(--space-m);
-		padding-inline: var(--space-m);
-		font-size: var(--text-nav);
-
-		& p {
-			margin: 0;
-		}
-
-		@media (width > 768px) {
-			flex-shrink: 0;
-			padding-inline: var(--space-l);
-		}
-	}
-
 	@media (width > 768px) {
 		display: flex;
 		flex-direction: column;

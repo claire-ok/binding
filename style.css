@@ -16,7 +16,7 @@
 	--green: #289540;
 
 	/* FONT SIZE */
-	--text-nav: 0.8rem;
+	--text-nav: 0.6rem;
 	--text-small: 1rem;
 	--text-med: 1.2rem;
 	--text-large: 1.8rem;
@@ -48,6 +48,10 @@ body.background {
 	background-position: center;
 	background-repeat: no-repeat;
 
+	display: flex;
+	flex-direction: column;
+	min-block-size: 100dvh;
+
 	color: var(--black);
 	font-family: var(--font-serif);
 	font-size: var(--text-small);
@@ -55,13 +59,13 @@ body.background {
 
 	/* PAGE LAYOUT */
 	& main {
+		flex: 1;
 		box-sizing: border-box;
 		display: grid;
 		align-content: center;
 		gap: var(--space-l);
 
 		max-inline-size: calc(var(--space-xl) * 12);
-		min-block-size: 100dvh;
 		margin-inline: auto;
 		padding-block: var(--space-l);
 		padding-inline: var(--space-m);

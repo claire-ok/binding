@@ -13,7 +13,7 @@
 	--gray-light: #a9a9a5;
 
 	/* FONT SIZE */
-	--text-nav: 0.8rem;
+	--text-nav: 0.6rem;
 	--text-small: 1rem;
 	--text-med: 1.2rem;
 	--text-large: 1.8rem;
@@ -35,4 +35,25 @@
 
 	/* BORDER */
 	--line: 0.07rem;
+}
+
+/* FOOTER */
+footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-s);
+
+	padding-block: var(--space-m);
+	padding-inline: var(--space-m);
+	font-family: var(--font-sans);
+	font-size: var(--text-nav);
+
+	& p {
+		margin: 0;
+	}
+
+	@media (width > 768px) {
+		padding-inline: var(--space-l);
+	}
 }
