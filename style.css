@@ -184,14 +184,40 @@ body.background {
 			}
 		}
 
-		/* DEFAULT IMAGE */
+		/* DEFAULT SCREEN */
 		& .cover {
 			position: absolute;
 			inset: 0;
-			display: block;
-			inline-size: 100%;
-			block-size: 100%;
-			object-fit: contain; /*https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit*/
+
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			gap: var(--space-xs);
+
+			padding-inline: var(--space-m);
+			color: var(--black);
+			text-align: center;
+
+			& p {
+				margin: 0;
+			}
+
+			& .icon {
+				inline-size: 4rem;
+				block-size: 4rem;
+			}
+
+			& .cover-title {
+				font-size: var(--text-large);
+				font-weight: var(--weight-bold);
+			}
+
+			& .cover-note {
+				margin-block-start: var(--space-s);
+				color: var(--gray-dark);
+				font-size: var(--text-small);
+			}
 		}
 
 		/* READING TITLE AND AUTHOR */
