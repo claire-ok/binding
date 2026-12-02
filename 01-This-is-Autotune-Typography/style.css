@@ -10,8 +10,8 @@
 	--point: #a70000;
 
 	/* FONT */
-	--font-serif: Libre Baskerville, serif;
-	--font-sans: Manrope, sans-serif;
+	--font-sans: "Libre Baskerville", san-serif;
+	--font-serif: "Manrope", serif;
 
 	/* FONT SIZE */
 	--text-nav: 0.6rem;
@@ -86,7 +86,7 @@ body.background {
 		border-end-end-radius: 0;
 
 		font-size: var(--text-nav);
-		font-family: var(--font-sans);
+		font-family: var(--font-serif);
 		text-align: start;
 
 		& ol {
@@ -141,9 +141,18 @@ body.background {
 			}
 		}
 
+		& .arrow {
+			display: inline-block;
+			inline-size: var(--space-s);
+			block-size: var(--space-s);
+			margin-inline-start: var(--space-xs);
+			vertical-align: middle;
+		}
+
 		& a {
 			color: var(--charcoal);
 			text-decoration: none;
+			font-size: calc(var(--text-nav)*1.2);
 
 			&:hover {
 				background-color: transparent;
@@ -175,7 +184,7 @@ body.background {
 
 				& h2 {
 					margin: 0;
-					font-family: var(--font-sans);
+					font-family: var(--font-serif);
 					font-size: var(--text-title);
 					font-weight: var(--weight-bold);
 
@@ -204,7 +213,7 @@ body.background {
 					padding-block-start: var(--space-l);
 					max-inline-size: calc(var(--text-title)*6);
 
-					font-family: var(--font-sans);
+					font-family: var(--font-serif);
 					font-size: var(--text-small);
 					line-height: 1.2;
 
@@ -219,14 +228,20 @@ body.background {
 						margin-block-start: var(--space-s);
 
 						color: var(--gray-dark);
-						font-size: var(--text-nav);
+						font-size: calc(var(--text-small)*0.9);
 						line-height: 1.5;
 						text-align: start;
 					}
 
 					@media (width > 768px) {
-					margin-block-start: 0;
-					max-inline-size: calc(var(--text-title)*6);
+						position: relative;
+						margin-block-start: 0;
+						max-inline-size: calc(var(--text-title)*6);
+
+						& p {
+							position: absolute;
+							inset-inline: 0;
+						}
 					}
 				}
 
@@ -275,7 +290,7 @@ body.background {
 					padding-block: var(--space-m);
 					border-block-end: calc(var(--line)*4) double var(--point);
 
-					font-family: var(--font-serif);
+					font-family: var(--font-sans);
 					font-size: var(--text-med);
 					font-weight: var(--weight-bold);
 					line-height: 1.25;
@@ -290,11 +305,28 @@ body.background {
 					}
 				}
 
+				& > p > strong {
+					font-weight: var(--weight-bold);
+					text-decoration: underline;
+					text-decoration-color: var(--point);
+					text-decoration-thickness: calc(var(--line) * 4);
+					text-underline-offset: var(--space-xs);
+				}
+
 				/* LEAD SENTENCE */
 				& .lead-sentence {
 					color: var(--point);
 					font-size: var(--text-med);
 					line-height: 1.4;
+
+					& strong {
+						font-weight: var(--weight-bold);
+						text-decoration: none;
+					}
+
+					& em {
+						font-style: italic;
+					}
 				}
 
 				/* BLOCKQUOTE */
