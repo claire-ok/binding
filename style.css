@@ -63,7 +63,7 @@ body.background {
 		box-sizing: border-box;
 		display: grid;
 		align-content: center;
-		gap: var(--space-l);
+		gap: var(--space-xl);
 
 		max-inline-size: calc(var(--space-xl) * 12);
 		margin-inline: auto;
@@ -87,8 +87,8 @@ body.background {
 			margin: 0;
 			margin-block-end: var(--space-l);
 
-			font-size: var(--text-subtitle);
-			font-family: var(--font-sans);
+			font-size: var(--text-title);
+			font-family: var(--font-serif);
 			font-weight: calc(var(--weight-bold)*2);
 			line-height: 1.15;
 		}

@@ -10,8 +10,8 @@
 	--point: #289540;
 
 	/* FONT */
-	--font-sans: Libre Baskerville, san-serif;
-	--font-serif: Manrope, serif;
+	--font-serif: Libre Baskerville, serif;
+	--font-sans: Manrope, sans-serif;
 
 	/* FONT SIZE */
 	--text-nav: 0.6rem;
@@ -48,7 +48,7 @@ body.background {
 	background-color: var(--paper);
 	color: var(--black);
 
-	font-family: var(--font-sans);
+	font-family: var(--font-serif);
 	font-size: var(--text-small);
 	line-height: 1.4;
 
@@ -86,7 +86,7 @@ body.background {
 		border-end-end-radius: 0;
 
 		font-size: var(--text-nav);
-		font-family: var(--font-serif);
+		font-family: var(--font-sans);
 		text-align: start;
 
 		& ol {
@@ -175,7 +175,7 @@ body.background {
 
 				& h2 {
 					margin: 0;
-					font-family: var(--font-serif);
+					font-family: var(--font-sans);
 					font-size: var(--text-title);
 					font-weight: var(--weight-bold);
 
@@ -204,7 +204,7 @@ body.background {
 					padding-block-start: var(--space-l);
 					max-inline-size: calc(var(--text-title)*6);
 
-					font-family: var(--font-serif);
+					font-family: var(--font-sans);
 					font-size: var(--text-small);
 					line-height: 1.2;
 
@@ -275,7 +275,7 @@ body.background {
 					padding-block: var(--space-m);
 					/* border-block: calc(var(--line)*4) solid var(--red); */
 
-					font-family: var(--font-sans);
+					font-family: var(--font-serif);
 					font-size: var(--text-med);
 					font-weight: var(--weight-bold);
 					line-height: 1.25;
