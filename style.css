@@ -209,7 +209,7 @@ body.background {
 			}
 
 			& .cover-title {
-				font-size: var(--text-large);
+				font-size: calc(var(--text-large)*1.2);
 				font-weight: var(--weight-bold);
 			}
 
@@ -365,8 +365,8 @@ body.background {
 		& nav {
 			& ol {
 				display: flex;
-				justify-content: center;
-				gap: clamp(var(--space-s), 3vw, calc(var(--space-m) * 1.5));
+				justify-content: space-between;
+				gap: var(--space-s);
 
 				margin: 0;
 				padding: 0;
@@ -374,36 +374,122 @@ body.background {
 			}
 
 			& li {
-				flex: 0 1 var(--space-xl);
+				inline-size: clamp(var(--space-xl), 10vw, calc(var(--space-xl) * 1.4));
 			}
 
 			& a {
 				position: relative;
-				display: grid;
-				place-items: center;
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: var(--space-xs);
 
-				min-block-size: calc(var(--text-small) * 2.5);
+				box-sizing: border-box;
+				/* aspect-ratio: 4 / 3; */
+				block-size: calc(var(--space-xl) * 1.1);
+				margin-block-start: var(--space-m);
+				padding-block-start: var(--space-s);
+				padding-block: var(--space-s);
+				padding-inline: var(--space-s);
+
 				border: var(--line) solid var(--gray-light);
-				border-radius: var(--space-xs);
-				background-color: white;
-				color: var(--black);
+				border-start-start-radius: 0;
+				border-start-end-radius: calc(var(--space-xs)*1.2);
+				border-end-start-radius: calc(var(--space-xs)*1.2);
+				border-end-end-radius: calc(var(--space-xs)*1.2);
+				background-color: var(--black);
+				color: var(--paper);
 
-				font-size: var(--text-small);
 				text-decoration: none;
 
-				&:is(:hover, :focus-visible) {
-					border-color: var(--charcoal);
+				/* 1 - RED */
+				&.reading-1 {
+					border-color: var(--red);
+					background: var(--red);
+
+					&:hover {
+						background-color: var(--paper);
+
+						& .link-number {
+							color: var(--red);
+						}
+					}
+				}
+
+				/* 2 - BROWN */
+				&.reading-2 {
+					border-color: var(--brown);
+					background: var(--brown);
+
+					&:hover {
+						background-color: var(--paper);
+
+						& .link-number {
+							color: var(--brown);
+						}
+					}
+				}
+
+				/* 3 - GREEN */
+				&.reading-3 {
+					border-color: var(--green);
+					background: var(--green);
+
+					&:hover {
+						background-color: var(--paper);
+
+						& .link-number {
+							color: var(--green);
+						}
+					}
+				}
+
+				/* HOVER */
+				&:hover {
+					color: var(--black);
+
+					& .link-author {
+						color: var(--black);
+					}
 				}
 			}
 
-			& .link-title {
+			& .link-number {
 				position: absolute;
-				inline-size: var(--line);
-				block-size: var(--line);
-				overflow: hidden;
-				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path */
-				clip-path: inset(50%);
-				white-space: nowrap;
+				inset-block-start: calc(var(--space-m) * -1);
+				inset-inline-start: calc(var(--line) * -1);
+				inline-size: clamp(calc(var(--space-xl) * 0.5), 5vw, calc(var(--space-xl) * 0.7));
+
+				display: flex;
+				justify-content: center;
+				align-items: center;
+
+				box-sizing: border-box;
+				block-size: var(--space-m);
+				padding-inline: var(--space-s);
+				border: var(--line) solid;
+				border-block-end: none;
+				border-start-start-radius: var(--space-xs);
+				border-start-end-radius: var(--space-xs);
+				border-color: inherit;
+				background-color: inherit;
+
+				font-size: var(--text-nav);
+				font-weight: var(--weight-bold);
+				line-height: 1;
+			}
+
+			& .link-title {
+				font-size: calc(var(--text-small)*0.8);
+				font-weight: var(--weight-bold);
+				line-height: 1.2;
+			}
+
+			& .link-author {
+				margin-block-start: auto;
+				color: var(--paper);
+				font-size: calc(var(--text-small)*0.8);
+				font-weight: var(--weight-bold);
 			}
 		}
 	}
