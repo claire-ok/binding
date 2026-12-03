@@ -235,6 +235,11 @@ body.background {
 					font-size: var(--text-small);
 					line-height: 1.2;
 
+					& .cursor {
+							inline-size: var(--space-s);
+							block-size: var(--space-s);
+						}
+
 					& summary {
 						display: flex;
 						align-items: center;

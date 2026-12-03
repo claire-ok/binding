@@ -242,6 +242,11 @@ body.background {
 						justify-content: center;
 						align-items: center;
 						gap: var(--space-s);
+
+						& .cursor {
+							inline-size: var(--space-s);
+							block-size: var(--space-s);
+						}
 					}
 
 					& p {
