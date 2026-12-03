@@ -297,6 +297,8 @@ body.background {
 					padding-inline-start: var(--space-m);
 					border-inline-start: calc(var(--line) * 6) solid var(--brown);
 
+					font-size: calc(clamp(var(--text-large), 5vw, var(--text-title)) * 0.9);
+
 					& mark {
 						background-color: transparent;
 						color: var(--charcoal);
