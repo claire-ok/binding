@@ -125,6 +125,12 @@ body.background {
 			cursor: pointer;
 		}
 
+		& .cursor {
+			inline-size: var(--space-s);
+			block-size: var(--space-s);
+			vertical-align: middle;
+		}
+
 		& summary + p {
 			margin-block-start: var(--space-s);
 		}
