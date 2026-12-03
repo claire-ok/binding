@@ -51,7 +51,6 @@ body.background {
 	block-size: 100dvh;
 	overflow: hidden;
 
-	margin: 0;
 	background-color: var(--paper);
 	color: var(--black);
 
@@ -82,7 +81,7 @@ body.background {
 		gap: var(--space-m);
 
 		margin-inline: calc(var(--space-m)*-1);
-		margin-block-end: var(--space-l);
+		margin-block-end: var(--space-m);
 		padding-block: var(--space-s);
 		padding-inline: var(--space-m);
 		background-color: var(--window);
@@ -90,8 +89,6 @@ body.background {
 
 		border-start-start-radius: calc(1rem - var(--line));
 		border-start-end-radius: calc(1rem - var(--line));
-		border-end-start-radius: 0;
-		border-end-end-radius: 0;
 
 		font-size: var(--text-nav);
 		font-family: var(--font-sans);
@@ -101,10 +98,6 @@ body.background {
 			display: flex;
 			align-items: center;
 			gap: var(--space-s);
-
-			margin: 0;
-			padding: 0;
-			list-style: none;
 
 			/* Home */
 			& li:first-child {
@@ -169,9 +162,8 @@ body.background {
 			}
 		}
 
-		@media (width <= 768px) {
-			margin-inline: calc(var(--space-m)*-1);
-			margin-block-end: var(--space-m);
+		@media (width > 768px) {
+			margin-block-end: var(--space-l);
 		}
 	}
 
@@ -181,39 +173,41 @@ body.background {
 		min-block-size: 0;
 
 		display: flex;
-		padding-block-start: var(--space-l);
-		padding-inline: var(--space-l);
+		padding-block-start: var(--space-s);
+		padding-inline: var(--space-s);
 
 		& > article {
 			flex: 1;
 			min-inline-size: 0;
-			min-block-size: 0;
 
 			display: flex;
-			gap: var(--space-m);
+			flex-direction: column;
+			overflow-y: auto;
+
+			padding-inline: var(--space-s);
+			padding-block-end: var(--space-m);
+			border-radius: var(--border-radius);
+			background-color: var(--window);
+			box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
 
 			/* TITLE AREA */
 			& > header {
-				flex: 2;
-				min-inline-size: 0;
-				min-block-size: 0;
+				flex: none;
 
 				display: flex;
 				flex-direction: column;
 
-				padding-block: 0;
-				padding-inline: 0;
-
-				&::before {
-					content: "";
-					flex: 1;
-				}
+				padding-block-start: var(--space-m);
+				padding-block-end: var(--space-l);
 
 				& h2 {
-					margin: 0;
+					padding-inline-start: var(--space-m);
+					border-inline-start: calc(var(--line) * 8) solid var(--point);
+
 					font-family: var(--font-sans);
 					font-size: var(--text-title);
 					font-weight: var(--weight-bold);
+					line-height: 1.15;
 
 					& span {
 						display: block;
@@ -225,41 +219,38 @@ body.background {
 					}
 
 					& mark {
-						padding-inline: calc(var(--space-s)/2);
-						background-color: var(--black);
-						color: var(--paper);
+						border-block-end: calc(var(--line) * 4) solid var(--point);
+
+						background-color: transparent;
+						color: inherit;
 					}
 				}
 
 				& .author {
-					flex: 1;
-					min-block-size: 0;
+					display: block;
 
-					display: flex;
-					flex-direction: column;
-
-					margin-block-start: 0;
-					padding-block-start: var(--space-l);
-					max-inline-size: calc(var(--text-title)*6);
+					margin-block-start: var(--space-s);
 
 					font-family: var(--font-sans);
 					font-size: var(--text-small);
 					line-height: 1.2;
 
-					&::details-content {
-						flex: 1;
-						min-block-size: 0;
-						overflow-y: auto;
-					}
-
 					& summary {
 						display: flex;
 						align-items: center;
 						gap: var(--space-s);
+
+						color: var(--gray);
+						font-size: var(--text-nav);
+						font-weight: var(--weight-bold);
+						text-transform: uppercase;
+
+						&::before {
+							content: "— ";
+						}
 					}
 
 					& p {
-						margin: 0;
 						margin-block-start: var(--space-s);
 
 						color: var(--gray-dark);
@@ -269,53 +260,55 @@ body.background {
 					}
 				}
 
-				@media (width <= 768px) {
-					flex: none;
-
-					padding-block-start: var(--space-m);
-					padding-block-end: var(--space-l);
-					padding-inline: 0;
+				@media (width > 768px) {
+					flex: 2;
+					min-inline-size: 0;
+					padding-block: 0;
 
 					&::before {
-						display: none;
+						content: "";
+						flex: 1;
 					}
 
 					& h2 {
-						padding-inline-start: var(--space-m);
-						border-inline-start: calc(var(--line) * 8) solid var(--point);
+						padding-inline-start: 0;
+						border-inline-start: none;
 
-						font-size: calc(var(--text-title) * 0.75);
-						line-height: 1.15;
+						font-size: var(--text-title);
+						line-height: inherit;
 
 						& mark {
-							padding-inline: 0;
-							border-block-end: calc(var(--line) * 4) solid var(--point);
-							background-color: transparent;
-							color: inherit;
+							padding-inline: calc(var(--space-s)/2);
+							border-block-end: none;
+							background-color: var(--black);
+							color: var(--paper);
 						}
 					}
 
 					& .author {
-						flex: none;
-						display: block;
+						flex: 1;
+						min-block-size: 0;
 
-						margin-block-start: var(--space-s);
-						padding-block-start: 0;
-						max-inline-size: none;
+						display: flex;
+						flex-direction: column;
+
+						margin-block-start: 0;
+						padding-block-start: var(--space-l);
+						max-inline-size: calc(var(--text-title)*6);
 
 						&::details-content {
-							flex: none;
-							overflow-y: visible;
+							flex: 1;
+							overflow-y: auto;
 						}
 
 						& summary {
-							color: var(--gray);
-							font-size: var(--text-nav);
-							font-weight: var(--weight-bold);
-							text-transform: uppercase;
+							color: inherit;
+							font-size: inherit;
+							font-weight: inherit;
+							text-transform: none;
 
 							&::before {
-								content: "— ";
+								content: none;
 							}
 						}
 					}
@@ -324,19 +317,7 @@ body.background {
 
 			/* CONTENT */
 			& > section {
-				flex: 3;
-				min-inline-size: 0;
-				min-block-size: 0;
-
-				block-size: auto;
-				overflow-y: auto;
-
-				padding-block-start: 0;
-				padding-block-end: var(--space-m);
-				padding-inline: var(--space-l);
-				box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
-				border-radius: var(--border-radius);
-				background-color: var(--window);
+				display: contents;
 				overflow-wrap: anywhere;
 
 				line-height: 1.7;
@@ -374,7 +355,6 @@ body.background {
 				/* BLOCKQUOTE */
 				& > .bq {
 					margin-block: var(--space-l);
-					margin-inline: 0;
 					padding-block: var(--space-s);
 					padding-inline-start: var(--space-m);
 					border-inline-start: calc(var(--line) * 6) solid var(--point);
@@ -383,7 +363,6 @@ body.background {
 					line-height: 1.2;
 
 					& .kicker {
-						margin: 0;
 						color: var(--point);
 						font-family: var(--font-serif);
 						font-size: var(--text-nav);
@@ -398,12 +377,12 @@ body.background {
 
 					& p {
 						margin: 0;
-						font-size: var(--text-large);
+						font-size: var(--text-med);
 						font-weight: var(--weight-bold);
 						line-height: 1.2;
 
-						@media (width <= 768px) {
-							font-size: var(--text-med);
+						@media (width > 768px) {
+							font-size: var(--text-large);
 						}
 					}
 
@@ -441,7 +420,6 @@ body.background {
 					text-align: start;
 
 					& .kicker {
-						margin: 0;
 						padding-block: var(--space-xs);
 						padding-inline: var(--space-s);
 
@@ -465,27 +443,37 @@ body.background {
 					}
 				}
 
-				@media (width <= 768px) {
-					display: contents;
+				@media (width > 768px) {
+					display: block;
+					flex: 3;
+
+					block-size: auto;
+					overflow-y: auto;
+
+					padding-block-start: 0;
+					padding-block-end: var(--space-m);
+					padding-inline: var(--space-l);
+					box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
+					border-radius: var(--border-radius);
+					background-color: var(--window);
 				}
 			}
 
-			@media (width <= 768px) {
-				flex-direction: column;
-				gap: 0;
-				overflow-y: auto;
+			@media (width > 768px) {
+				flex-direction: row;
+				gap: var(--space-m);
+				overflow-y: visible;
 
-				padding-inline: var(--space-s);
-				padding-block-end: var(--space-m);
-				border-radius: var(--border-radius);
-				background-color: var(--window);
-				box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
+				padding-inline: 0;
+				padding-block-end: 0;
+				background-color: transparent;
+				box-shadow: none;
 			}
 		}
 
-		@media (width <= 768px) {
-			padding-block-start: var(--space-s);
-			padding-inline: var(--space-s);
+		@media (width > 768px) {
+			padding-block-start: var(--space-l);
+			padding-inline: var(--space-l);
 		}
 	}
 }
