@@ -479,7 +479,7 @@ body.background {
 
 					padding-block-start: 0;
 					padding-block-end: var(--space-m);
-					padding-inline: var(--space-l);
+					padding-inline: var(--space-m);
 					box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
 					border-radius: var(--border-radius);
 					background-color: var(--window);
@@ -488,7 +488,7 @@ body.background {
 
 			@media (width > 768px) {
 				flex-direction: row;
-				gap: var(--space-m);
+				gap: var(--space-xs);
 				overflow-y: visible;
 
 				padding-inline: 0;
