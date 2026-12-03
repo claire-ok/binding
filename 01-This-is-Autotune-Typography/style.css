@@ -44,6 +44,12 @@ body.background {
 	background-position: center;
 	background-repeat: no-repeat;
 
+	display: flex;
+	flex-direction: column;
+
+	block-size: 100dvh;
+	overflow: hidden;
+
 	margin: 0;
 	background-color: var(--paper);
 	color: var(--black);
@@ -75,9 +81,9 @@ body.background {
 		gap: var(--space-m);
 
 		margin-inline: calc(var(--space-m)*-1);
-		margin-block-end: var(--space-m);
+		margin-block-end: var(--space-l);
 		padding-block: var(--space-s);
-		padding-inline: var(--space-m);
+		padding-inline: var(--space-xs);
 		background-color: var(--window);
 		color: var(--charcoal);
 
@@ -119,7 +125,7 @@ body.background {
 				line-height: 1;
 
 				&:hover {
-					filter: brightness(0.92);
+					filter: brightness(0.9);
 					text-decoration: none;
 				}
 			}
@@ -162,26 +168,41 @@ body.background {
 			}
 		}
 
-		@media (width > 768px) {
-			margin-inline: calc(var(--space-l)*-1);
-			margin-block-end: var(--space-l);
+		@media (width <= 768px) {
+			margin-inline: calc(var(--space-m)*-1);
+			margin-block-end: var(--space-m);
 		}
 	}
 
 	/* MAIN */
 	& main {
-		padding-inline: var(--space-s);
+		flex: 1;
+		min-block-size: 0;
+
+		display: flex;
+		padding-block-start: var(--space-l);
+		padding-inline: var(--space-l);
 
 		& > article {
+			flex: 1;
+			min-inline-size: 0;
+			min-block-size: 0;
+
+			display: flex;
+			gap: var(--space-m);
+
 			/* TITLE AREA */
 			& > header {
+				flex: 2;
+				min-inline-size: 0;
+				min-block-size: 0;
+
 				display: flex;
 				flex-direction: column;
+				justify-content: center;
 
-				min-block-size: calc(var(--space-xl) * 5);
-				padding-block-start: var(--space-xl);
-				padding-block-end: var(--space-l);
-				padding-inline: var(--space-s);
+				padding-block: var(--space-l);
+				padding-inline: 0;
 
 				& h2 {
 					margin: 0;
@@ -203,14 +224,11 @@ body.background {
 						background-color: var(--black);
 						color: var(--paper);
 					}
-
-					@media (width > 768px) {
-						font-size: var(--text-title);
-					}
 				}
 
 				& .author {
-					margin-block-start: auto;
+					position: relative;
+					margin-block-start: 0;
 					padding-block-start: var(--space-l);
 					max-inline-size: calc(var(--text-title)*6);
 
@@ -225,6 +243,9 @@ body.background {
 					}
 
 					& p {
+						position: absolute;
+						inset-inline: 0;
+
 						margin: 0;
 						margin-block-start: var(--space-s);
 
@@ -233,23 +254,10 @@ body.background {
 						line-height: 1.5;
 						text-align: start;
 					}
-
-					@media (width > 768px) {
-						position: relative;
-						margin-block-start: 0;
-						max-inline-size: calc(var(--text-title)*6);
-
-						& p {
-							position: absolute;
-							inset-inline: 0;
-						}
-					}
 				}
 
 				@media (width <= 768px) {
-					/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-shrink */
-					flex-shrink: 0;
-					min-block-size: 0;
+					flex: none;
 
 					margin-block-start: var(--space-m);
 					padding-block: var(--space-m);
@@ -285,27 +293,20 @@ body.background {
 						}
 					}
 				}
-
-				@media (width > 768px) {
-					flex: 2;
-					min-inline-size: 0;
-					min-block-size: 0;
-
-					justify-content: center;
-
-					padding-block: var(--space-l);
-					padding-inline: 0;
-				}
 			}
 
 			/* CONTENT */
 			& > section {
+				flex: 3;
+				min-inline-size: 0;
+				min-block-size: 0;
+
 				block-size: auto;
-				overflow: visible;
+				overflow-y: auto;
 
 				padding-block-start: 0;
 				padding-block-end: var(--space-m);
-				padding-inline: var(--space-m);
+				padding-inline: var(--space-l);
 				/* border: var(--line) solid var(--charcoal); */
 				box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
 				border-radius: 1rem;
@@ -335,14 +336,15 @@ body.background {
 					font-size: var(--text-med);
 					font-weight: var(--weight-bold);
 					line-height: 1.25;
+					text-align: center;
 
 					& p {
 						margin: 0;
 					}
 
-					@media (width > 768px) {
-						font-size: var(--text-large);
-						text-align: center;
+					@media (width <= 768px) {
+						font-size: var(--text-med);
+						text-align: start;
 					}
 				}
 
@@ -409,26 +411,11 @@ body.background {
 				@media (width <= 768px) {
 					display: contents;
 				}
-
-				@media (width > 768px) {
-					flex: 3;
-					min-inline-size: 0;
-					min-block-size: 0;
-
-					overflow-y: auto;
-
-					/* padding-inline: var(--window-pad); */
-					padding-inline: var(--space-l);
-				}
 			}
 
 			@media (width <= 768px) {
-				flex: 1;
-				min-inline-size: 0;
-				min-block-size: 0;
-
-				display: flex;
 				flex-direction: column;
+				gap: 0;
 				overflow-y: auto;
 
 				padding-inline: var(--space-m);
@@ -437,48 +424,11 @@ body.background {
 				background-color: var(--window);
 				box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
 			}
-
-			@media (width > 768px) {
-				flex: 1;
-				min-inline-size: 0;
-				min-block-size: 0;
-
-				display: flex;
-				gap: var(--space-m);
-			}
 		}
 
 		@media (width <= 768px) {
-			flex: 1;
-			min-block-size: 0;
-
-			display: flex;
 			padding-block-start: var(--space-s);
+			padding-inline: var(--space-s);
 		}
-
-		@media (width > 768px) {
-			flex: 1;
-			min-block-size: 0;
-
-			display: flex;
-			padding-block-start: var(--space-l);
-			padding-inline: var(--space-l);
-		}
-	}
-
-	@media (width <= 768px) {
-		display: flex;
-		flex-direction: column;
-
-		block-size: 100dvh;
-		overflow: hidden;
-	}
-
-	@media (width > 768px) {
-		display: flex;
-		flex-direction: column;
-
-		block-size: 100dvh;
-		overflow: hidden;
 	}
 }
