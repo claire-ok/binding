@@ -118,6 +118,7 @@ body.background {
 		font-size: calc(var(--text-nav)*1.3);
 
 		& summary {
+			display: block;
 			list-style: none;
 			color: var(--black);
 			font-size: var(--text-nav);
