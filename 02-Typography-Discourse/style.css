@@ -343,7 +343,7 @@ body.background {
 
 				& > .drop-cap {
 					&::first-letter {
-						float:inline-start;
+						float: inline-start;
 						padding-inline-end: var(--space-s);
 						font-size: calc(var(--text-large)*2.5);
 						font-weight: var(--weight-bold);
