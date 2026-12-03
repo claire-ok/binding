@@ -36,6 +36,7 @@
 
 	/* BORDER */
 	--line: 0.07rem;
+	--border-radius: 1rem;
 }
 
 body.background {
@@ -309,7 +310,7 @@ body.background {
 				padding-inline: var(--space-l);
 				/* border: var(--line) solid var(--charcoal); */
 				box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
-				border-radius: 1rem;
+				border-radius: var(--border-radius);
 				background-color: var(--window);
 				overflow-wrap: anywhere;
 
@@ -420,7 +421,7 @@ body.background {
 
 				padding-inline: var(--space-m);
 				padding-block-end: var(--space-m);
-				border-radius: 1rem;
+				border-radius: var(--border-radius);
 				background-color: var(--window);
 				box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
 			}

@@ -38,6 +38,7 @@
 
 	/* BORDER */
 	--line: 0.07rem;
+	--border-radius: 1rem;
 }
 
 body.background {
@@ -156,7 +157,7 @@ body.background {
 			aspect-ratio: 1 / 1; /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio */
 			overflow: hidden;
 
-			border-radius: var(--space-s);
+			border-radius: var(--border-radius);
 			background-color: white;
 			box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.2);
 		}
