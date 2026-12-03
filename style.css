@@ -75,7 +75,7 @@ body.background {
 			-> https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-columns */
 			grid-template-columns:
 				minmax(0, calc(var(--space-xl) * 6 + var(--text-small)))
-				minmax(0, calc(var(--space-xl) * 5));
+				minmax(0, calc(var(--space-xl) * 4.6));
 			justify-content: space-between;
 			align-items: center;
 			padding-inline: var(--space-l);
@@ -152,7 +152,7 @@ body.background {
 
 			border-radius: var(--space-s);
 			background-color: white;
-			box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.18);
+			box-shadow: 0 var(--space-xs) var(--text-small) rgb(0 0 0 / 0.2);
 		}
 
 		/* WINDOW DOTS */
@@ -490,6 +490,14 @@ body.background {
 				color: var(--paper);
 				font-size: calc(var(--text-small)*0.8);
 				font-weight: var(--weight-bold);
+			}
+
+			@media (width > 768px) {
+				/* 폴더 3개가 윈도우 가로폭을 똑같이 나눠 가짐 */
+				& li {
+					flex: 1;
+					inline-size: auto;
+				}
 			}
 		}
 	}
